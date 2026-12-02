@@ -1,16 +1,12 @@
-import {
-  Code2,
-  Download,
-  GitBranch,
-  Globe,
-  LockKeyhole,
-  SearchCheck,
-  Server,
-} from "lucide-react";
+import codesyncvaultImage from "../assets/project/codesyncvault.png";
+import legalmatchproImage from "../assets/project/legalmatchpro.png";
+import peernexusImage from "../assets/project/peernexus.png";
+import framehostImage from "../assets/project/framehost.png";
+
+import { Code2, GitBranch, Globe, LockKeyhole, Server } from "lucide-react";
 
 import ScrollReveal from "../components/ScrollReveal";
 import ProjectCaseStudy from "../components/ProjectCaseStudy";
-import ProjectDivider from "../components/ProjectDivider";
 import SectionRail from "../components/SectionRail";
 
 function Projects() {
@@ -19,7 +15,7 @@ function Projects() {
       <section
         id="projects"
         aria-labelledby="projects-heading"
-        className="relative overflow-hidden bg-[#050914] py-12 text-white sm:py-16 lg:py-20"
+        className="relative overflow-hidden bg-[#020308] py-12 text-white sm:py-16 lg:py-20"
       >
         <SectionRail />
         {/* =====================================================
@@ -82,15 +78,15 @@ function Projects() {
               CodeSyncVault — Flagship Project
               ===================================================== */}
 
-          <div>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <ProjectCaseStudy
               number="01"
-              variant="flagship"
+              variant="compact"
               eyebrow="FLAGSHIP PROJECT"
               title="CodeSyncVault"
-              description="Developer Coding Solution Management Platform that detects accepted coding solutions, extracts metadata and source code, and synchronizes solutions with GitHub."
-              problem="Developers solve problems across multiple coding platforms, but manually preserving solutions, metadata and repository structure becomes repetitive and inconsistent."
-              solution="CodeSyncVault automates the workflow from coding-platform detection to GitHub synchronization using a browser extension, Spring Boot API and GitHub API integration."
+              image={codesyncvaultImage}
+              imageAlt="CodeSyncVault coding solution sync dashboard"
+              description="Automatically captures accepted coding submissions, collects problem metadata and source code, and syncs organized solutions to GitHub."
               technologies={[
                 "WXT",
                 "React",
@@ -102,28 +98,23 @@ function Projects() {
               ]}
               workflow={[
                 {
-                  label: "Coding Platform",
-                  description: "LeetCode / GFG / Hackerrank",
+                  label: "Coding Sites",
                   icon: Globe,
                 },
                 {
-                  label: "Browser Extension",
-                  description: "Detect submission",
+                  label: "Extension",
                   icon: Code2,
                 },
                 {
-                  label: "Extraction",
-                  description: "Metadata + solution",
-                  icon: SearchCheck,
+                  label: "Extract",
+                  icon: Code2,
                 },
                 {
                   label: "Spring Boot API",
-                  description: "Secure API layer",
                   icon: Server,
                 },
                 {
-                  label: "GitHub API",
-                  description: "Repository sync",
+                  label: "GitHub",
                   icon: GitBranch,
                 },
               ]}
@@ -131,23 +122,61 @@ function Projects() {
               live="https://code-vault-website.vercel.app/"
               install="https://chromewebstore.google.com/detail/codeSyncvault/loigjljekeahnjccojnnkmagibghofbn"
             />
-          </div>
 
-          <ProjectDivider />
-
-          {/* =====================================================
-              Secondary Projects
-              ===================================================== */}
-
-          <div className="mt-1">
             <ProjectCaseStudy
               number="02"
               variant="compact"
+              eyebrow="REAL-TIME SYSTEM"
+              title="FrameHost"
+              image={framehostImage}
+              imageAlt="FrameHost synchronized YouTube playback application"
+              description="Creates shared watch rooms and synchronizes YouTube playback across devices, with authenticated device sessions and Host-managed permissions."
+              technologies={[
+                "React",
+                "TypeScript",
+                "Java 21",
+                "Spring Boot",
+                "WebSocket / STOMP",
+                "YouTube IFrame API",
+              ]}
+              workflow={[
+                {
+                  label: "React UI",
+                  icon: Code2,
+                },
+                {
+                  label: "Room REST APIs",
+                  icon: Globe,
+                },
+                {
+                  label: "Spring Boot",
+                  icon: Server,
+                },
+                {
+                  label: "WebSocket / STOMP",
+                  icon: GitBranch,
+                },
+                {
+                  label: "YouTube Player",
+                  icon: Code2,
+                },
+              ]}
+              github="https://github.com/vivekkushwahaofficial/FrameHost"
+              live="https://frame-host.vercel.app/"
+            />
+
+            {/* =====================================================
+              Secondary Projects
+              ===================================================== */}
+
+            <ProjectCaseStudy
+              number="03"
+              variant="compact"
               eyebrow="INTERNSHIP PROJECT"
-              title="Legal Aid Matching Platform"
-              description="Backend contribution to a team-based legal assistance platform developed during the Infosys Springboard internship."
-              problem="Users needed a structured platform for discovering appropriate legal assistance while maintaining secure role-based access and organized case information."
-              solution="Implemented Spring Boot backend modules covering authentication, authorization, profiles, case management and lawyer/NGO directory APIs."
+              title="Legal Match Pro"
+              image={legalmatchproImage}
+              imageAlt="Legal Aid Matching Platform interface"
+              description="Contributed backend features to a legal assistance platform during the Infosys Springboard internship."
               technologies={[
                 "Java",
                 "Spring Boot",
@@ -159,38 +188,34 @@ function Projects() {
               ]}
               workflow={[
                 {
-                  label: "React Frontend",
-                  description: "User interface",
+                  label: "React",
                   icon: Code2,
                 },
                 {
-                  label: "Spring Boot",
-                  description: "REST API layer",
+                  label: "Spring Boot API",
                   icon: Server,
                 },
                 {
                   label: "JWT Security",
-                  description: "Authentication",
                   icon: LockKeyhole,
                 },
                 {
                   label: "PostgreSQL",
-                  description: "Persistent data",
                   icon: Server,
                 },
               ]}
+               github="https://github.com/vivekkushwahaofficial/LegalMatch-Pro"
+              live="https://legal-match-pro.vercel.app/"
             />
 
-            <ProjectDivider />
-
             <ProjectCaseStudy
-              number="03"
+              number="04"
               variant="compact"
               eyebrow="FULL-STACK PROJECT"
               title="PeerNexus"
-              description="Collaborative learning and messaging platform combining Spring Boot REST APIs with real-time WebSocket communication."
-              problem="Students needed a focused environment for collaboration, peer learning and real-time communication."
-              solution="Built a full-stack platform with JWT-secured access, WebSocket messaging, user presence tracking and persistent relational data."
+              image={peernexusImage}
+              imageAlt="PeerNexus collaborative learning interface"
+              description="A peer-learning platform with secure APIs, real-time messaging and collaborative student features."
               technologies={[
                 "Java",
                 "Spring Boot",
@@ -204,72 +229,23 @@ function Projects() {
               workflow={[
                 {
                   label: "React",
-                  description: "Frontend application",
                   icon: Code2,
                 },
                 {
-                  label: "Spring Boot",
-                  description: "Backend APIs",
+                  label: "Spring Boot API",
                   icon: Server,
                 },
                 {
                   label: "WebSockets",
-                  description: "Real-time messaging",
                   icon: GitBranch,
                 },
                 {
                   label: "PostgreSQL",
-                  description: "Application data",
                   icon: Server,
                 },
               ]}
               github="https://github.com/vivekkushwahaofficial/peernexus"
               live="https://peernexus.vercel.app/"
-            />
-
-            <ProjectDivider />
-
-            <ProjectCaseStudy
-              number="04"
-              variant="compact"
-              eyebrow="FULL-STACK PROJECT"
-              title="Employee Management System"
-              description="Full-stack employee management application demonstrating layered Spring Boot architecture, REST APIs and relational persistence."
-              problem="Employee records require reliable CRUD operations, structured backend architecture and persistent relational storage."
-              solution="Implemented a Controller-Service-Repository backend with Spring Data JPA and PostgreSQL, connected to a React frontend."
-              technologies={[
-                "Java",
-                "Spring Boot",
-                "React",
-                "PostgreSQL",
-                "Spring Data JPA",
-                "Render",
-                "Vercel",
-              ]}
-              workflow={[
-                {
-                  label: "React",
-                  description: "Frontend application",
-                  icon: Code2,
-                },
-                {
-                  label: "REST API",
-                  description: "Spring Boot backend",
-                  icon: Server,
-                },
-                {
-                  label: "Spring Data JPA",
-                  description: "Persistence layer",
-                  icon: GitBranch,
-                },
-                {
-                  label: "PostgreSQL",
-                  description: "Relational database",
-                  icon: Server,
-                },
-              ]}
-              github="https://github.com/Vivekkushwahaofficial/employee-management-system"
-              live="https://employee-management-system-wnla.vercel.app/"
             />
           </div>
 
@@ -284,8 +260,8 @@ function Projects() {
             />
 
             <span>
-              Projects emphasize API design, system integration and maintainable
-              architecture.
+              Projects demonstrate backend APIs, real-time communication and
+              maintainable system architecture.
             </span>
           </div>
         </div>

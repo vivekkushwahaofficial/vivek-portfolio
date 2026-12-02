@@ -1,10 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
-import {
-  ArrowUpRight,
-  Award,
-  CheckCircle2,
-  ExternalLink,
-} from "lucide-react";
+import { ArrowUpRight, Award, CheckCircle2, ExternalLink } from "lucide-react";
 
 import ScrollReveal from "../components/ScrollReveal";
 import SectionRail from "../components/SectionRail";
@@ -58,7 +53,7 @@ const certifications: CertificationItem[] = [
     certificate: fullStackCert,
     type: "Learning",
   },
-    {
+  {
     number: "04",
     title: "AWS Academy Graduate – Cloud Foundations",
     provider: "AWS Academy",
@@ -202,9 +197,8 @@ function Certification() {
               }}
               className="max-w-2xl text-sm leading-6 text-slate-400 sm:text-base sm:leading-7 lg:self-end lg:text-lg"
             >
-              Certifications that support my work across Java,
-              backend engineering, and full-stack application
-              development.
+              Certifications that support my work across Java, backend
+              engineering, and full-stack application development.
             </motion.p>
           </div>
 
@@ -233,7 +227,7 @@ function Certification() {
                   delay: reducedMotion ? 0 : index * 0.06,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group relative border-b border-white/[0.08]"
+                className="group relative border-b border-white/[0.08] bg-[#0B1220]/55 px-4 transition-colors duration-300 hover:bg-[#0F172A]/80 sm:px-5"
               >
                 <div className="grid gap-4 py-5 sm:gap-6 sm:py-6 lg:grid-cols-[56px_minmax(0,1fr)_auto] lg:items-center lg:gap-7 lg:py-7">
                   {/* Number */}
@@ -268,10 +262,7 @@ function Certification() {
 
                     <div className="mt-2.5 flex items-start gap-3 sm:gap-4">
                       <div className="mt-1 hidden h-8 w-8 shrink-0 items-center justify-center border border-white/[0.08] text-slate-500 sm:flex">
-                        <Award
-                          size={15}
-                          strokeWidth={1.5}
-                        />
+                        <Award size={15} strokeWidth={1.5} />
                       </div>
 
                       <div className="min-w-0">
@@ -320,10 +311,7 @@ function Certification() {
                       aria-label={`View ${certification.title} certificate`}
                       className="group/action inline-flex min-h-10 items-center gap-2 border border-white/[0.09] px-3.5 py-2.5 text-[11px] font-medium text-slate-300 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-400/35 hover:bg-blue-400/[0.04] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/60 sm:gap-2.5 sm:px-4 sm:text-xs"
                     >
-                      <ExternalLink
-                        size={13}
-                        strokeWidth={1.5}
-                      />
+                      <ExternalLink size={13} strokeWidth={1.5} />
 
                       <span>View</span>
 
@@ -333,7 +321,7 @@ function Certification() {
                         className="transition-transform duration-300 group-hover/action:-translate-y-0.5 group-hover/action:translate-x-0.5"
                       />
                     </a>
-                                        {certification.verificationUrl && (
+                    {certification.verificationUrl && (
                       <a
                         href={certification.verificationUrl}
                         target="_blank"
@@ -381,16 +369,13 @@ function Certification() {
             }}
             className="mt-5 flex flex-col gap-2 text-[10px] leading-5 text-slate-600 sm:mt-6 sm:flex-row sm:items-center sm:justify-between sm:text-xs"
           >
-            <span>
-              Java · Full Stack · Backend Engineering
-            </span>
+            <span>Java · Full Stack · Backend Engineering</span>
 
             <span className="flex items-center gap-2">
               <span
                 aria-hidden="true"
                 className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.45)]"
               />
-
               Certificates available for verification
             </span>
           </motion.div>

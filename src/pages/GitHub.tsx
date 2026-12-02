@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import type { Variants } from "motion/react";
+import SectionRail from "../components/SectionRail";
 import {
   Activity,
   ArrowUpRight,
@@ -67,6 +68,13 @@ export default function GitHub() {
       aria-labelledby="github-title"
       className="relative overflow-hidden py-24 sm:py-28 lg:py-32"
     >
+      <SectionRail />
+
+      {/* Ambient background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+      ></div>
       {/* Ambient background */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-500/[0.035] blur-3xl" />
